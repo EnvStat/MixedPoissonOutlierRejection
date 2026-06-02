@@ -40,11 +40,13 @@ setwd("~/KaraSea/Posts_bear")
 model.names1 = c('pois', 'negbinom', 'pois_logt', 'pois_rsb', 'pois_rsb_smix') 
 model.names2 = c("Poisson", "Negative Binomial","Poisson log Student-t", "Poisson RSB","Poisson RSB-smix")
 
-model.list = list(readRDS('post_pois_bear_noseal526.Rda'), readRDS('post_negbinom_bear_noseal526.Rda'),
-                  readRDS('post_pois_logtsdln_bear_noseal526.Rda'),readRDS('post_pois_RSB_bear_noseal526.Rda'), readRDS('post_pois_RSB_smix_bear_noseal526.Rda'))
+model.list = list(readRDS(paste0("post_", model.names[1], "_bear.Rda")), readRDS(paste0("post_", model.names[2], "_bear.Rda")),
+                  readRDS(paste0("post_", model.names[3], "_bear.Rda")), readRDS(paste0("post_", model.names[4], "_bear.Rda")),
+                  readRDS(paste0("post_", model.names[5], "_bear.Rda")))
 names(model.list) = model.names2
-model.list.noouts = list(readRDS('post_pois_bear_noseal_noout526.Rda'), readRDS('post_negbinom_bear_noseal_noout526.Rda'),
-                         readRDS('post_pois_logtsdln_bear_noseal_noout526.Rda'),readRDS('post_pois_RSB_bear_noseal_noout526.Rda'), readRDS('post_pois_RSB_smix_bear_noseal_noout526.Rda'))
+model.list.noouts = list(readRDS(paste0("post_", model.names1[1], "_bear_noout.Rda")), readRDS(paste0("post_", model.names1[2], "_bear_noout.Rda")),
+                         readRDS(paste0("post_", model.names1[3], "_bear_noout.Rda")),readRDS(paste0("post_", model.names1[4], "_bear_noout.Rda")),
+                         readRDS(paste0("post_", model.names1[5], "_bear_noout.Rda")))
 names(model.list.noouts) = model.names2
 
 
@@ -206,15 +208,15 @@ for (m0 in 1:length(model.names1)) {
 # Extract linear coeff, no out
 coef.noouts = vector(length = length(model.names1), mode = "list")
 for (m0 in 1:length(model.names1)) {
-  coef.noouts[[m0]] = as.matrix(model.list.noouts[[m0]], c( "beta"))
+  coef.noouts[[m0]] = as.matrix(model.list.noouts[[m0]], c("beta"))
 }
 
 
 # Plots window ratio: [946, 671] (keep same ratio, if you don't want to tune the text position)
 library(Epi)
-cov.names1 = c("Ice concentration", "Distance to coast", "Salinity")#, "Seal abundance") 
+cov.names1 = c("Ice concentration", "Distance to coast", "Salinity") 
 range.xstd = (apply(std.x, 2, range)) # matr 2x4
-ylabs = c(bquote('exp(ice*('*beta[ice]*'|y))'), bquote('exp(distcoast*('*beta[distcoast]*'|y))'), bquote('exp(salt*('*beta[salt]*'|y))'))#, bquote('exp(seal*('*beta[seal]*'|y))'))
+ylabs = c(bquote('exp(ice*('*beta[ice]*'|y))'), bquote('exp(distcoast*('*beta[distcoast]*'|y))'), bquote('exp(salt*('*beta[salt]*'|y))'))
 
 # response curves for absolute change in polar abundance
 par(mfrow = c(5,nbr.covs), mar = c(2,2,1.5,1), mgp = c(2,1,0), oma = c(3,3,1,3), bty="L")
@@ -232,9 +234,8 @@ for (j in 1:length(model.names1)) {
     ytemp.noouts = cbind(apply(ftemp.noouts, 1, "median"), apply(ftemp.noouts, 1, "quantile",probs=0.1), apply(ftemp.noouts, 1, "quantile",probs=0.9 ))
     
     plot(xtemp, xtemp*0,col = "white", xlab = colnames(std.x)[p], 
-         ylab = ylabs[p], type = 'l',  ylim = range(c(ytemp, ytemp.noouts)), xaxt='n') #range(ytemp)
-    #axis(2, at = pretty(ytemp), labels = pretty(ytemp), las=2); #cat(pretty(ytemp))
-    
+         ylab = ylabs[p], type = 'l',  ylim = range(c(ytemp, ytemp.noouts)), xaxt='n') 
+
     matshade(xtemp, ytemp, col="gray48")
     matshade(xtemp, ytemp.noouts, col="orange")
     
@@ -258,7 +259,7 @@ for (p in 1:nbr.covs) mtext( cov.names1[p], side = 1, line = 1, at = .18+.33*(p-
 
 # F8.B: Regression coeff posterior #####
 
-cov.names = c("intercept", "Ice", "Dist.cost", "Salt") #"seals"
+cov.names = c("intercept", "Ice", "Dist.cost", "Salt") 
 # Compare vioplots
 mycol = c(rgb(.2,.2,.2,.4),rgb(1,.5,0,.4))
 par(mfrow = c(1, 5), mar = c(3,4.1,4.1,1), bty="L")
@@ -269,5 +270,5 @@ for (cm in 1:length(model.names2)) {
   abline(h=0, lty=2)
 }
 
-legend("topright",c("all data", "no outlier"), fill=mycol, bty='o', cex=.8)
+legend("topright",c("all data", "no outlier"), fill=mycol, bty='o', cex=1)
 

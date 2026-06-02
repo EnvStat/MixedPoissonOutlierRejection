@@ -64,7 +64,7 @@ for (cm in 1:length(model.names)) {
   fit0 = stan( file = paste0(model.names[cm], "_bear.stan"), data = dat, warmup=round(n.iter/3), iter = n.iter, thin = 2, chains = 4, init = list(init1, init2, init3, init4))
   
   setwd("~/KaraSea/Posts_bear") # fit posteriors, save location
-  saveRDS(fit0, file = paste0("post_", model.names[cm], "_bear.Rda")) # _noseal526
+  saveRDS(fit0, file = paste0("post_", model.names[cm], "_bear.Rda")) 
   gc()}
 
 # No out
@@ -78,5 +78,5 @@ for (cm in 1:length(model.names)) {
   fit0 = stan( file = paste0(model.names[cm], "_bear.stan"), data = dat.noout, warmup=round(n.iter/3), iter = n.iter, thin = 2, chains = 4, init = list(init1, init2, init3, init4))
   
   setwd("~/KaraSea/Posts_bear") # fit posteriors, save location
-  saveRDS(fit0, file = paste0("post_", model.names[cm], "_bear_noout.Rda")) # _noseal _526
+  saveRDS(fit0, file = paste0("post_", model.names[cm], "_bear_noout.Rda")) 
   gc()}

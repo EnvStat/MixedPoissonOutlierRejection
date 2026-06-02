@@ -6,9 +6,7 @@
 setwd("~/Experiments")
 source("functions_exp.R")
 
-# # load stan codes
-# setwd('~/Experiments/StanModels_exp')
-
+# stan models names
 mymodels.stan = list(1,2,3,4)
 names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB") 
 
@@ -71,7 +69,7 @@ kableExtra::kable( cover.tab, caption = "Percentage of experiments, s.t. the pos
 # Load simulated data and MC samples loaded while computing KL: ABreg.exp.PoisNBlogtRSB_100obsmultioutsNN, NN=1,...,5
 
 # KL-div knn estimates
-# Default post = ABreg.exp.PoisNBlogtRSB_100obsmultioutsNN
+# Default post.file name = ABreg.exp.PoisNBlogtRSB_100obsmultioutsNN
 # Plot nbr. outliers vs KL 
 Plot.multiouts("A,B")
 

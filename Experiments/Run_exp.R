@@ -6,7 +6,7 @@
 setwd("~/Experiments")
 source("functions_exp.R")
 
-# 1 extreme outlier of 2 alternative types, compare 4 count models ####
+#  1 extreme outlier of 2 alternative types, compare 4 count models ####
 # load stan codes
 setwd('~/Experiments/StanModels_exp')
 
@@ -84,7 +84,7 @@ setwd("~/Experiments/PostSamples_exp")
 save(ABEreg.exp.all, file = paste0("ABreg.exp.PoisNBlogtRSB_100obsmultiouts", jj ))}  # multiple outs
 
 
-# 1 moderate outlier of 4 alternative types, compare Poisson-logt with k=1,2,4,6 ####
+#  1 moderate outlier of 4 alternative types, compare Poisson-logt with k=1,2,4,6 ####
 
 # load stan codes
 setwd('~/Experiments/StanModels_exp')
