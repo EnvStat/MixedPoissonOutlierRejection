@@ -1,10 +1,3 @@
-functions{ 
-real rsb_lpdf(real y,real a, real b){ 
-      return (-lbeta(a,b)+(a-1)*log(log(1+y)))-log(1+y)-(a+b)*log(1+log(1+y));
-  }
-  
-}
-
 
 data {
     int N; // number of obs 
@@ -24,9 +17,7 @@ parameters {
 }
 
 model {
-  //alpha ~ normal(0,10);
   a ~ normal(0,2);
-  //sigma ~ student_t(3,0,0.2);
   beta ~ normal(0,10);
 
   for(n in 1:N){

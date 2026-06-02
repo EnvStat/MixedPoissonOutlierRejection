@@ -1,9 +1,8 @@
-
 data {
   int<lower=1> n;
   int<lower=0> y[n];
   vector[n] x;
-  real<lower=0> k; // degrees of freedom of stu-t
+  real<lower=0> k; // degrees of freedom of student-t
 }
 
 parameters {
@@ -18,10 +17,6 @@ model {
   target += -log(epsilon);
   
   y ~ poisson(exp(a+b*x + log(epsilon)));
-  // for(i in 1:n){
-  //   log(epsilon[i]) ~ student_t(k, 0, 1);
-  //   target += -log(epsilon[i]);
-  //   y[i] ~ poisson(exp(a+b*x[i])* epsilon[i]);
-  // }
+
 }
 

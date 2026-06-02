@@ -2,17 +2,7 @@ functions{
 real rsb_lpdf(real y,real a, real b){ 
       return (-lbeta(a,b)+(a-1)*log(log(1+y)))-log(1+y)-(a+b)*log(1+log(1+y));
   }
-// int delta_mpdf(real y){
-//   if(y==1) return(1); //one-point distribution on 1 
-//   else return(0);
-// }
-// 
-// real rsbmix_lpdf(real y, real a, real b, real s){
-//       return log((s)*exp(rsb_lpdf(y| a,b))+ delta_mpdf(y)*(s-1));
-//   }
-  
 }
-
 
 data {
     int N; // number of obs 
@@ -25,22 +15,17 @@ data {
 }
 
 parameters {
-    //real alpha;
     real a[M]; //categorical fixed effect: study
     vector[K] beta;
-    //real<lower=0> sigma;
-    //real<lower=0, upper=1> s;
+
     real<lower=0> eta[N];
 }
 
 model {
-  //alpha ~ normal(0,10);
   a ~ normal(0,2);
-  //sigma ~ student_t(3,0,0.2);
   beta ~ normal(0,10);
 
   for(n in 1:N){
-    //s~ beta(1,1);
     eta[n] ~ rsb(.5,.5);
     if(g[n]==2) target += poisson_lpmf(y[n]| exp(a[g[n]] + x[n]*beta + log(eta[n]))) - log1m_exp(-exp( a[g[n]] + x[n]*beta + log(eta[n]))); //presence only data
     else target += poisson_lpmf(y[n]| exp(a[g[n]] + x[n]*beta + log(eta[n])));

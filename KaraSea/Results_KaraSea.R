@@ -212,7 +212,7 @@ for (m0 in 1:length(model.names1)) {
 }
 
 
-# Plots window ratio: [946, 671] (keep same ratio, if you don't want to tune the text position)
+# Plots window, suggested ratio: [946, 671] 
 library(Epi)
 cov.names1 = c("Ice concentration", "Distance to coast", "Salinity") 
 range.xstd = (apply(std.x, 2, range)) # matr 2x4

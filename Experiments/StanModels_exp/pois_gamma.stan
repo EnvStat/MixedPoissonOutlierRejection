@@ -1,4 +1,3 @@
-
 data{
   int<lower = 1> n;
   int<lower = 0> y[n];
@@ -18,8 +17,4 @@ model{
   epsilon ~ gamma(r,r);
   
   y ~ poisson(exp(a+b*x + log(epsilon)));
-  // for (i in 1:n) {
-  //   epsilon[i] ~ gamma(r,r);
-  //   y[i] ~ poisson(exp(a+b*x[i])*epsilon[i]);
-  // }
 }

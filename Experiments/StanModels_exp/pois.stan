@@ -2,9 +2,6 @@ data{
   int<lower = 1> n;
   int<lower = 0> y[n];
   vector[n] x;
-  // int<lower = 1> np;
-  // int<lower = 0> yp[np];
-  // vector[np] xp;
 }
 parameters{
   real a;

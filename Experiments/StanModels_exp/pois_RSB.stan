@@ -2,8 +2,6 @@ functions{
 real rsb_lpdf(real y,real a, real b){ 
       return (-lbeta(a,b)+(a-1)*log(log(1+y)))-log(1+y)-(a+b)*log(1+log(1+y));
   }
-
-  
 }
 
 
@@ -25,9 +23,5 @@ model {
   for(i in 1:n) epsilon[i] ~ rsb(0.5,0.5);
   
   y ~ poisson(exp(a+b*x + log(epsilon)));
-  // for(i in 1:n){
-  //   epsilon[i] ~ rsb(0.5,0.5);
-  //   y[i] ~ poisson(exp(a+b*x[i])*epsilon[i]);
-  // }
 }
 
