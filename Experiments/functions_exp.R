@@ -100,7 +100,7 @@ truedata.generate = function(n.obs,  n.outs = 1, plot.data = T){  # DGP.x = data
 
 truedata.generate.extrm = function(nbr.obs = 5){
   x = rnorm(nbr.obs)
-  a.true = 2.6; b.true = 1.1
+  a.true = 3.6; b.true = 1.1
   y = rpois(nbr.obs, exp(a.true + x*b.true))
   
   
