@@ -6,30 +6,30 @@
 setwd("~/Experiments")
 source("functions_exp.R")
 
-#  1 extreme outlier of 2 alternative types, compare 4 count models ####
+#  1 extreme outlier of 2 alternative types, compare 5 count models ####
 # load stan codes
 setwd('~/Experiments/StanModels_exp')
 
 mymodels.stan = list(stan_model('pois.stan') , stan_model('pois_gamma.stan') , 
-                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan') )
-names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB") 
+                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan'), stan_model('pois_logt_mixb0.stan') )
+names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB", "Poisson-log-t-mix") 
 
 # Simulate two datasets, with corrupted y and x
 n.obs = 5
 Data.extrm.exp = truedata.generate.extrm(nbr.obs = n.obs)
 # Run experiments
-ABEreg.extrm.exp = Experiment.run1(Data.extrm.exp)
+ABEreg.extrm.exp = Experiment.run2(Data.extrm.exp)
 setwd("~/Experiments/PostSamples_exp")
 save(ABEreg.extrm.exp, file = paste0("ABEreg.exp.PoisNBlogtRSB_extrmouts_",n.obs,"obs"))
 
 
-#  1 moderate outlier of 4 alternative types, compare 4 count models ####
+#  1 moderate outlier of 4 alternative types, compare 5 count models ####
 # load stan codes
 setwd('~/Experiments/StanModels_exp')
 
 mymodels.stan = list(stan_model('pois.stan') , stan_model('pois_gamma.stan') , 
-                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan') )
-names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB") 
+                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan'), stan_model('pois_logt_mixb0.stan') )
+names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB", "Poisson-log-t-mix") 
 
 ## Run experiments 
 # Set nbr rep, nbr obs 
@@ -51,13 +51,13 @@ setwd("~/Experiments/PostSamples_exp")
 save(ABEreg.exp.all, file = paste0("ABEreg.exp.PoisNBlogtRSB_",nbr.obs,"obs"))
 
 
-#  1 to 10 moderate outliers of 4 alternative types, compare 4 count models ####
+#  1 to 10 moderate outliers of 4 alternative types, compare 5 count models ####
 # load stan codes
 setwd('~/Experiments/StanModels_exp')
 
 mymodels.stan = list(stan_model('pois.stan') , stan_model('pois_gamma.stan') , 
-                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan') )
-names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB") 
+                     stan_model('pois_logt.stan') , stan_model('pois_RSB.stan'), stan_model('pois_logt_mixb0.stan') )
+names(mymodels.stan) = c("Poisson", "Negative Binomial",  "Poisson-log-t", "Poisson-RSB", "Poisson-log-t-mix") 
 
 ## Run experiments 
 # Set nbr rep, nbr obs, list of multiple outs 

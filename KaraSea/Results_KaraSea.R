@@ -37,16 +37,16 @@ for(i in 1:3){
 # load posteriors from stanmodels ####
 setwd("~/KaraSea/Posts_bear")
 # alternative model names
-model.names1 = c('pois', 'negbinom', 'pois_logt', 'pois_rsb', 'pois_rsb_smix') 
-model.names2 = c("Poisson", "Negative Binomial","Poisson log Student-t", "Poisson RSB","Poisson RSB-smix")
+model.names1 = c('pois', 'negbinom', 'pois_logt', 'pois_rsb', 'pois_rsb_smix', 'pois_logtsdln_mixb0') 
+model.names2 = c("Poisson", "Negative Binomial","Poisson log Student-t", "Poisson RSB","Poisson RSB-smix", "Poisson log Student-t mix") 
 
-model.list = list(readRDS(paste0("post_", model.names[1], "_bear.Rda")), readRDS(paste0("post_", model.names[2], "_bear.Rda")),
-                  readRDS(paste0("post_", model.names[3], "_bear.Rda")), readRDS(paste0("post_", model.names[4], "_bear.Rda")),
-                  readRDS(paste0("post_", model.names[5], "_bear.Rda")))
+model.list = list(readRDS(paste0("post_", model.names1[1], "_bear.Rda")), readRDS(paste0("post_", model.names1[2], "_bear.Rda")),
+                  readRDS(paste0("post_", model.names1[3], "_bear.Rda")), readRDS(paste0("post_", model.names1[4], "_bear.Rda")),
+                  readRDS(paste0("post_", model.names1[5], "_bear.Rda")),readRDS(paste0("post_", model.names1[6], "_bear.Rda")))
 names(model.list) = model.names2
 model.list.noouts = list(readRDS(paste0("post_", model.names1[1], "_bear_noout.Rda")), readRDS(paste0("post_", model.names1[2], "_bear_noout.Rda")),
                          readRDS(paste0("post_", model.names1[3], "_bear_noout.Rda")),readRDS(paste0("post_", model.names1[4], "_bear_noout.Rda")),
-                         readRDS(paste0("post_", model.names1[5], "_bear_noout.Rda")))
+                         readRDS(paste0("post_", model.names1[5], "_bear_noout.Rda")), readRDS(paste0("post_", model.names1[6], "_bear_noout.Rda")))
 names(model.list.noouts) = model.names2
 
 
@@ -62,7 +62,9 @@ reg.pars = list(c( 'a[1]', 'a[2]', 'a[3]', 'beta[1]',
                 c( 'a[1]', 'a[2]', 'a[3]', 'beta[1]',
                    'beta[2]', 'beta[3]'), # RSB ,fix 'alpha_rsb', 'beta_rsb' = 0.5
                 c( 'a[1]', 'a[2]', 'a[3]', 'beta[1]',
-                   'beta[2]', 'beta[3]', 's')) # RSB ,fix 'alpha_rsb', 'beta_rsb' = 0.5
+                   'beta[2]', 'beta[3]', 's'), # RSB ,fix 'alpha_rsb', 'beta_rsb' = 0.5
+                c( 'a[1]', 'a[2]', 'a[3]', 'beta[1]',
+                   'beta[2]', 'beta[3]','sigma_st', 'theta')) # log-st mix, k=2  
 countmod.summary =  vector(mode='list', length=length(model.names1))
 names(countmod.summary) = model.names2
 cat("All data")
@@ -151,52 +153,9 @@ for (cm in length(model.list)) {
 }
 
 
-# T5: model performance WAIC ####
-
-# WAIC all data
-library(loo)
-loo.mtr = matrix(nrow= length(model.names1), ncol = 2)
-rownames(loo.mtr) = model.names2; colnames(loo.mtr) = c("WAIC", "SE_waic")
-log.lik.list = vector(mode = "list", length = length(model.names1))
-
-for (cm in 1:length(model.names1)) {
-  log.lik = matrix(ncol = length(y), nrow = nrow(lambda[[cm]])) # [n.sample x n.obs]
-  for(j in 1:nrow(lambda[[cm]])) log.lik[j,] = dpois(y, lambda = lambda[[cm]][j,]* eta[[cm]][j,], log = T)
-  # WAIC
-  waic.cm = loo::waic(log.lik)
-  loo.mtr[cm, 1] = waic.cm$estimates['waic',1]
-  loo.mtr[cm, 2] = waic.cm$estimates['waic',2]
-  
-  log.lik.list[[cm]] = log.lik
-}
-
-# WAIC no outlier
-loo.mtr.noout = matrix(nrow= length(model.names1), ncol = 2)
-rownames(loo.mtr.noout) = model.names2; colnames(loo.mtr.noout) = c("WAIC", "SE_waic")
-log.lik.list.noouts = vector(mode = "list", length = length(model.names1))
-
-for (cm in 1:length(model.names1)) {
-  log.lik = matrix(ncol = length(y.noouts), nrow = nrow(lambda.noouts[[cm]])) # [n.sample x n.obs]
-  for(j in 1:nrow(lambda.noouts[[cm]])) log.lik[j,] = dpois(y.noouts, lambda = lambda.noouts[[cm]][j,]* eta.noouts[[cm]][j,], log = T)
-  # WAIC
-  waic.cm = loo::waic(log.lik)
-  loo.mtr.noout[cm, 1] = waic.cm$estimates['waic',1]
-  loo.mtr.noout[cm, 2] = waic.cm$estimates['waic',2]
-
-  log.lik.list.noouts[[cm]] = log.lik
-}
-# tab, only WAIC and relative change
-waic.mtr = round(cbind(loo.mtr[,1:2],loo.mtr.noout[,1:2]))
-
-waic.mtr1 = cbind(paste0(waic.mtr[,1]," (", waic.mtr[,2], ")"),
-                  paste0(waic.mtr[,3]," (", waic.mtr[,4], ")"),
-                  round((waic.mtr[,1]-waic.mtr[,3])/waic.mtr[,3],4))
-colnames(waic.mtr1) = c("WAIC|y,y.out", "WAIC|y", "RelCh(WAIC)")
-kableExtra::kable(waic.mtr1, format = "markdown", caption = "WAIC (SE), including and excluding the outlier, and WAIC relative change")
 
 
-
-## F8.A: Response Curves ####
+## F6.A: Response Curves ####
 
 # Extract linear coeff
 coef = vector(length = length(model.names1), mode = "list")
@@ -219,7 +178,7 @@ range.xstd = (apply(std.x, 2, range)) # matr 2x4
 ylabs = c(bquote('exp(ice*('*beta[ice]*'|y))'), bquote('exp(distcoast*('*beta[distcoast]*'|y))'), bquote('exp(salt*('*beta[salt]*'|y))'))
 
 # response curves for absolute change in polar abundance
-par(mfrow = c(5,nbr.covs), mar = c(2,2,1.5,1), mgp = c(2,1,0), oma = c(3,3,1,3), bty="L")
+par(mfrow = c(length(model.names2),nbr.covs), mar = c(2,2,1.5,1), mgp = c(2,1,0), oma = c(3,3,1,3), bty="L")
 for (j in 1:length(model.names1)) {
   # for each count model
   model.coef = coef[[j]]
@@ -257,12 +216,12 @@ mtext( "Polar bears abundance", side = 4, outer = T, at = 0.5, line = 1)
 for (p in 1:nbr.covs) mtext( cov.names1[p], side = 1, line = 1, at = .18+.33*(p-1) , outer = T)
 
 
-# F8.B: Regression coeff posterior #####
+# F6.B: Regression coeff posterior #####
 
 cov.names = c("intercept", "Ice", "Dist.cost", "Salt") 
 # Compare vioplots
 mycol = c(rgb(.2,.2,.2,.4),rgb(1,.5,0,.4))
-par(mfrow = c(1, 5), mar = c(3,4.1,4.1,1), bty="L")
+par(mfrow = c(1, length(model.names2)), mar = c(3,4.1,4.1,1), bty="L")
 for (cm in 1:length(model.names2)) {
   vioplot(coef[[cm]][,1:nbr.covs], xaxt = 'n', ylab = expression('p('*beta*'|x,y)'), xlab = '', side="right",col = mycol[1], las=2, main = model.names2[cm],  colMed="white", cex=2, cex.main = 1.4)
   vioplot(coef.noouts[[cm]][,1:nbr.covs], add =T,col = mycol[2], side="left", rectCol="orange3", lineCol="orange3",border="orange3",  colMed="red3", cex=2)

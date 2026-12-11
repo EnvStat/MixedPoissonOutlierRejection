@@ -50,7 +50,7 @@ dat.noout = list('N'=length(y.noouts),
 
 
 rm(list = setdiff(ls(), c("dat", "dat.noout"))) ; gc()
-model.names = c('pois','negbinom','pois_logtsdln','pois_RSB','pois_RSB_smix') 
+model.names = c('pois','negbinom','pois_logtsdln','pois_RSB','pois_RSB_smix','pois_logtsdln_mixb0') 
 n.iter = 2000
 
 # All obs
